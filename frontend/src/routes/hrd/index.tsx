@@ -1,9 +1,5 @@
 import IconButton from "../../shared/components/buttons/icon-button";
 
-export async function loader() {
-  return null;
-}
-
 export default function HrdPage() {
   return (
     <div>

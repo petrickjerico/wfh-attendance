@@ -1,4 +1,4 @@
-import { reactRouter } from "@react-router/dev/vite";
+import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
 
 // https://vite.dev/config/
@@ -6,7 +6,7 @@ export default defineConfig({
   devtools: {
     apply: "serve",
   },
-  plugins: [reactRouter()],
+  plugins: [react()],
   server: {
     proxy: {
       "/api": {
