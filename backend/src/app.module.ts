@@ -3,6 +3,10 @@ import { ConfigModule } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
+import { AttendanceController } from './modules/attendances/attendance.controller.js';
+import { AttendanceService } from './modules/attendances/attendance.service.js';
+import { UserController } from './modules/users/user.controller.js';
+import { UserService } from './modules/users/user.service.js';
 
 @Module({
   imports: [
@@ -11,14 +15,14 @@ import { AppService } from './app.service.js';
       type: 'mysql',
       host: process.env.DB_HOST,
       port: parseInt(process.env.DB_PORT ?? '3306', 10),
-      username: process.env.DB_USER,
+      username: process.env.DB_USERNAME,
       password: process.env.DB_PASSWORD,
-      database: process.env.DB_NAME,
+      database: process.env.DB_DATABASE,
       autoLoadEntities: true,
       synchronize: false, // Use migrations for schema changes
     }),
   ],
-  controllers: [AppController],
-  providers: [AppService],
+  controllers: [AppController, UserController, AttendanceController],
+  providers: [AppService, UserService, AttendanceService],
 })
 export class AppModule {}
