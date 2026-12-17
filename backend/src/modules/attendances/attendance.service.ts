@@ -1,5 +1,5 @@
 import { Injectable, Logger } from '@nestjs/common';
-import { attendances } from './attendance.mock.js';
+import { attendances } from '../../mock/attendance.mock.js';
 import { Attendance } from './entities/attendance.entity.js';
 
 @Injectable()

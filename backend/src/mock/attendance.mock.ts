@@ -1,4 +1,4 @@
-import { Attendance } from './entities/attendance.entity.js';
+import { Attendance } from '../modules/attendances/entities/attendance.entity.js';
 
 export const attendances: Attendance[] = [
   {

@@ -5,6 +5,8 @@ import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
 import { AttendanceController } from './modules/attendances/attendance.controller.js';
 import { AttendanceService } from './modules/attendances/attendance.service.js';
+import { AuthController } from './modules/auth/auth.controller.js';
+import { AuthService } from './modules/auth/auth.service.js';
 import { UserController } from './modules/users/user.controller.js';
 import { UserService } from './modules/users/user.service.js';
 
@@ -22,7 +24,12 @@ import { UserService } from './modules/users/user.service.js';
       synchronize: false, // Use migrations for schema changes
     }),
   ],
-  controllers: [AppController, UserController, AttendanceController],
-  providers: [AppService, UserService, AttendanceService],
+  controllers: [
+    AppController,
+    UserController,
+    AttendanceController,
+    AuthController,
+  ],
+  providers: [AppService, UserService, AttendanceService, AuthService],
 })
 export class AppModule {}
