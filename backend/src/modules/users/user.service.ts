@@ -1,6 +1,7 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
+import type { CreateUserDto } from './dto/create-user.dto.js';
 import { User } from './entities/user.entity.js';
 
 @Injectable()
@@ -22,5 +23,13 @@ export class UserService {
       `Finding user with username: ${username}, Found: ${user ? 'Yes' : 'No'}`,
     );
     return user;
+  }
+
+  async create(user: CreateUserDto, file: Express.Multer.File): Promise<User> {
+    const savedUser = await this.userRepository.save({
+      ...user,
+      pictureFile: file?.filename,
+    });
+    return savedUser;
   }
 }

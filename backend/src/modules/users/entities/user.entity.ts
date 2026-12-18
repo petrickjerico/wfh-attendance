@@ -14,7 +14,7 @@ export class User {
   @Column({ unique: true })
   email: string;
 
-  @Column()
+  @Column({ default: 'password123' })
   password: string;
 
   @Column({ type: 'enum', enum: ['employee', 'hrd'] })

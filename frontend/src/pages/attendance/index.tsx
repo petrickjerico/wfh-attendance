@@ -13,13 +13,14 @@ export default function AttendancePage() {
 
   const { user } = useAuth();
 
-  useEffect(() => {
-    if (!user) return;
+  const fetchURL =
+    user?.role === "hrd"
+      ? "/api/attendances"
+      : `/api/attendances/${user?.username}`;
 
-    const fetchURL =
-      user.role === "hrd"
-        ? "/api/attendances"
-        : `/api/attendances/${user?.username}`;
+  useEffect(() => {
+    console.log("Fetching attendances from useEffect:", fetchURL);
+    if (!user) return;
 
     fetch(fetchURL, {
       method: "GET",
@@ -44,9 +45,11 @@ export default function AttendancePage() {
         open={openCreateDialog}
         onClose={() => setOpenCreateDialog(false)}
         onAttendanceAdded={async () => {
-          const response = await fetch(`/api/attendances/${user?.username}`, {
-            method: "GET",
-          });
+          console.log(
+            "Fetching attendances after adding new attendance:",
+            fetchURL,
+          );
+          const response = await fetch(fetchURL, { method: "GET" });
           const data = await response.json();
           const attendances = data.map((item: Attendance) => item);
           setAttendances(attendances);

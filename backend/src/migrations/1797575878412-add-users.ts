@@ -13,7 +13,7 @@ export class AddUsers1797575878412 implements MigrationInterface {
                 email VARCHAR(255) NOT NULL,
                 role VARCHAR(255) NOT NULL,
                 picture_file VARCHAR(255),
-                password VARCHAR(255) NOT NULL,
+                password VARCHAR(255) NOT NULL DEFAULT 'password123',
                 created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
                 updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
             );
