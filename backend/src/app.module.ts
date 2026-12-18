@@ -1,41 +1,46 @@
 import { Module } from '@nestjs/common';
-import { ConfigModule } from '@nestjs/config';
+import { ConfigModule, ConfigService } from '@nestjs/config';
 import { ServeStaticModule } from '@nestjs/serve-static';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { join } from 'path';
 import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
-import { AttendanceController } from './modules/attendances/attendance.controller.js';
-import { AttendanceService } from './modules/attendances/attendance.service.js';
-import { AuthController } from './modules/auth/auth.controller.js';
-import { AuthService } from './modules/auth/auth.service.js';
-import { UserController } from './modules/users/user.controller.js';
-import { UserService } from './modules/users/user.service.js';
+import { AttendanceModule } from './modules/attendances/attendance.module.js';
+import { AuthModule } from './modules/auth/auth.module.js';
+import { UserModule } from './modules/users/user.module.js';
 
 @Module({
   imports: [
     ConfigModule.forRoot({ isGlobal: true }),
-    TypeOrmModule.forRoot({
-      type: 'mysql',
-      host: process.env.DB_HOST,
-      port: parseInt(process.env.DB_PORT ?? '3306', 10),
-      username: process.env.DB_USERNAME,
-      password: process.env.DB_PASSWORD,
-      database: process.env.DB_DATABASE,
-      autoLoadEntities: true,
-      synchronize: false, // Use migrations for schema changes
+    TypeOrmModule.forRootAsync({
+      imports: [ConfigModule],
+      inject: [ConfigService],
+      useFactory: (configService: ConfigService) => ({
+        type: 'mysql',
+        host: configService.get<string>('DB_HOST'),
+        port: parseInt(configService.get<string>('DB_PORT') ?? '3306', 10),
+        username: configService.get<string>('DB_USERNAME'),
+        password: configService.get<string>('DB_PASSWORD'),
+        database: configService.get<string>('DB_DATABASE'),
+        entities: [join(import.meta.dirname, '**', '*.entity.{ts,js}')],
+        migrations: [join(import.meta.dirname, 'migrations', '*.{ts,js}')],
+        autoLoadEntities: true,
+        migrationsRun: true,
+        synchronize: false,
+        extra: {
+          allowPublicKeyRetrieval: true,
+        },
+      }),
     }),
     ServeStaticModule.forRoot({
       rootPath: join(import.meta.dirname, '..', 'storage'),
       serveRoot: '/storage',
     }),
+    UserModule,
+    AttendanceModule,
+    AuthModule,
   ],
-  controllers: [
-    AppController,
-    UserController,
-    AttendanceController,
-    AuthController,
-  ],
-  providers: [AppService, UserService, AttendanceService, AuthService],
+  controllers: [AppController],
+  providers: [AppService],
 })
 export class AppModule {}
