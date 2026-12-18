@@ -1,4 +1,4 @@
-import { Button } from "@mui/material";
+import { Button, Dialog } from "@mui/material";
 import { useEffect, useState } from "react";
 import { useAuth } from "../../shared/context/AuthContext"; //
 import type { Attendance } from "../../shared/types/attendance";
@@ -7,6 +7,9 @@ import CreateAttendanceDialog from "./create";
 export default function AttendancePage() {
   const [attendances, setAttendances] = useState<Attendance[]>([]);
   const [openCreateDialog, setOpenCreateDialog] = useState(false);
+  const [selectedAttendanceId, setSelectedAttendanceId] = useState<
+    number | null
+  >(null);
 
   const { user } = useAuth();
 
@@ -17,7 +20,9 @@ export default function AttendancePage() {
     })
       .then((response) => response.json())
       .then((data) => {
-        setAttendances(data.map((item: Attendance) => item));
+        const attendances = data.map((item: Attendance) => item);
+        console.log(attendances);
+        setAttendances(attendances);
       });
   }, [user]);
 
@@ -37,13 +42,32 @@ export default function AttendancePage() {
             method: "GET",
           });
           const data = await response.json();
-          setAttendances(data.map((item: Attendance) => item));
+          const attendances = data.map((item: Attendance) => item);
+          setAttendances(attendances);
         }}
       />
       <ul>
         {attendances.map((attendance) => (
           <li key={attendance.id}>
-            {attendance.userId} - {attendance.date.toString()}
+            {attendance.userId} - {attendance.date.toString()}{" "}
+            <Button
+              onClick={() => {
+                console.log(attendance);
+                setSelectedAttendanceId(attendance.id);
+              }}
+            >
+              View
+            </Button>
+            <Dialog
+              open={selectedAttendanceId === attendance.id}
+              onClose={() => setSelectedAttendanceId(null)}
+            >
+              <img
+                src={`http://localhost:3000/storage/attendance/${attendance.fileName}`}
+                alt="Attendance"
+                style={{ width: "100%" }}
+              />
+            </Dialog>
           </li>
         ))}
       </ul>

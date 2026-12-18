@@ -1,6 +1,8 @@
 import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
+import { ServeStaticModule } from '@nestjs/serve-static';
 import { TypeOrmModule } from '@nestjs/typeorm';
+import { join } from 'path';
 import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
 import { AttendanceController } from './modules/attendances/attendance.controller.js';
@@ -22,6 +24,10 @@ import { UserService } from './modules/users/user.service.js';
       database: process.env.DB_DATABASE,
       autoLoadEntities: true,
       synchronize: false, // Use migrations for schema changes
+    }),
+    ServeStaticModule.forRoot({
+      rootPath: join(import.meta.dirname, '..', 'storage'),
+      serveRoot: '/storage',
     }),
   ],
   controllers: [
