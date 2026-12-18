@@ -1,7 +1,8 @@
+import styled from "@emotion/styled";
+import { Button, Stack, TextField, Typography } from "@mui/material";
+import Card from "@mui/material/Card";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import Button from "../../shared/components/buttons/button";
-import Input from "../../shared/components/text-fields/input";
 
 export default function LoginPage() {
   const navigate = useNavigate();
@@ -32,35 +33,61 @@ export default function LoginPage() {
   };
 
   return (
-    <div>
-      <h1>Login Page</h1>
-      <form
-        onSubmit={(e) => {
-          e.preventDefault();
-          handleLogin();
-        }}
-      >
-        <div>
-          <label htmlFor="username">Username</label>
-          <Input
-            value={username}
-            onChange={(e) => setUsername(e.target.value)}
-            id="username"
-            name="username"
-          />
-        </div>
-        <div>
-          <label htmlFor="password">Password</label>
-          <Input
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            id="password"
-            name="password"
-          />
-        </div>
-        <Button type="submit">Log In</Button>
-        {error && <p style={{ color: "red" }}>{error}</p>}
-      </form>
-    </div>
+    <StyledDiv>
+      <StyledCard variant="outlined">
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            handleLogin();
+          }}
+        >
+          <Stack spacing={4} direction="column">
+            <Stack direction="column">
+              <Typography variant="h4">WFH Attendance</Typography>
+              <Typography variant="subtitle1">
+                Please log in to continue
+              </Typography>
+            </Stack>
+            <Stack spacing={2} direction="column">
+              <TextField
+                error={!!error}
+                helperText={error}
+                label="Username"
+                value={username}
+                onChange={(e) => setUsername(e.target.value)}
+                id="username"
+                name="username"
+              />
+              <TextField
+                error={!!error}
+                helperText={error}
+                label="Password"
+                type="password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                id="password"
+                name="password"
+              />
+            </Stack>
+            <Button type="submit" variant="contained">
+              Log In
+            </Button>
+          </Stack>
+        </form>
+      </StyledCard>
+    </StyledDiv>
   );
 }
+
+const StyledCard = styled(Card)`
+  min-width: 40%;
+  margin: 100px auto;
+  padding: 20px;
+`;
+
+const StyledDiv = styled("div")`
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+`;
