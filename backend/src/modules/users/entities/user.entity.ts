@@ -20,6 +20,6 @@ export class User {
   @Column({ type: 'enum', enum: ['employee', 'hrd'] })
   role: 'employee' | 'hrd';
 
-  @Column({ nullable: true })
+  @Column({ name: 'picture_file', nullable: true })
   pictureFile?: string;
 }

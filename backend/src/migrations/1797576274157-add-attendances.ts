@@ -9,7 +9,7 @@ export class AddAttendances1797576274157 implements MigrationInterface {
             CREATE TABLE attendances (
                 id INT AUTO_INCREMENT PRIMARY KEY,
                 user_id INT NOT NULL,
-                date DATE NOT NULL,
+                date DATETIME NOT NULL,
                 file_name VARCHAR(255),
                 created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
                 updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
@@ -22,7 +22,7 @@ export class AddAttendances1797576274157 implements MigrationInterface {
         (attendance) =>
           `(
                         ${attendance.userId},
-                        '${attendance.date.toISOString().slice(0, 19).replace('T', ' ')}',
+                        '${attendance.date.toLocaleString('sv-SE', { timeZone: 'Asia/Bangkok' })}',
                         ${attendance.fileName ? `'${attendance.fileName}'` : 'NULL'},
                         CURRENT_TIMESTAMP,
                         CURRENT_TIMESTAMP

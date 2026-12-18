@@ -5,12 +5,12 @@ export class Attendance {
   @PrimaryGeneratedColumn()
   id: number;
 
-  @Column()
+  @Column({ name: 'user_id' })
   userId: number;
 
-  @Column()
+  @Column({ type: 'datetime' })
   date: Date;
 
-  @Column()
+  @Column({ name: 'file_name' })
   fileName: string;
 }

@@ -1,17 +1,23 @@
 import { Injectable, Logger } from '@nestjs/common';
-import { users } from '../../mock/user.mock.js';
+import { InjectRepository } from '@nestjs/typeorm';
+import { Repository } from 'typeorm';
 import { User } from './entities/user.entity.js';
 
 @Injectable()
 export class UserService {
   private readonly logger = new Logger(UserService.name);
 
-  findAll(): User[] {
-    return users;
+  constructor(
+    @InjectRepository(User)
+    private readonly userRepository: Repository<User>,
+  ) {}
+
+  async findAll(): Promise<User[]> {
+    return this.userRepository.find();
   }
 
-  findByUsername(username: string): User | undefined {
-    const user = users.find((user) => user.username === username);
+  async findByUsername(username: string): Promise<User | null> {
+    const user = await this.userRepository.findOne({ where: { username } });
     this.logger.log(
       `Finding user with username: ${username}, Found: ${user ? 'Yes' : 'No'}`,
     );

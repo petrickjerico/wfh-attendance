@@ -1,5 +1,6 @@
 import { Injectable, Logger } from '@nestjs/common';
-import { attendances } from '../../mock/attendance.mock.js';
+import { InjectRepository } from '@nestjs/typeorm';
+import { Repository } from 'typeorm';
 import { users } from '../../mock/user.mock.js';
 import { Attendance } from './entities/attendance.entity.js';
 
@@ -7,16 +8,21 @@ import { Attendance } from './entities/attendance.entity.js';
 export class AttendanceService {
   private readonly logger = new Logger(AttendanceService.name);
 
-  findAll(): Attendance[] {
-    return attendances;
+  constructor(
+    @InjectRepository(Attendance)
+    private readonly attendanceRepository: Repository<Attendance>,
+  ) {}
+
+  async findAll(): Promise<Attendance[]> {
+    return this.attendanceRepository.find();
   }
 
-  findByUsername(username: string): Attendance[] | undefined {
+  async findByUsername(username: string): Promise<Attendance[] | undefined> {
     const user = users.find((u) => u.username === username);
     if (!user) {
       this.logger.warn(`User with username "${username}" not found.`);
       return undefined;
     }
-    return attendances.filter((attendance) => attendance.userId === user.id);
+    return this.attendanceRepository.find({ where: { userId: user.id } });
   }
 }

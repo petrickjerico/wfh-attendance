@@ -49,7 +49,7 @@ export default function AttendancePage() {
       <ul>
         {attendances.map((attendance) => (
           <li key={attendance.id}>
-            {attendance.userId} - {attendance.date.toString()}{" "}
+            {attendance.userId} - {new Date(attendance.date).toLocaleString()}
             <Button
               onClick={() => {
                 console.log(attendance);

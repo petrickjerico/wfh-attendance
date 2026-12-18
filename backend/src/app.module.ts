@@ -24,6 +24,7 @@ import { UserModule } from './modules/users/user.module.js';
         database: configService.get<string>('DB_DATABASE'),
         entities: [join(import.meta.dirname, '**', '*.entity.{ts,js}')],
         migrations: [join(import.meta.dirname, 'migrations', '*.{ts,js}')],
+        timezone: '+07:00',
         autoLoadEntities: true,
         migrationsRun: true,
         synchronize: false,
