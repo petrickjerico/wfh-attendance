@@ -25,4 +25,21 @@ export class AttendanceService {
     }
     return this.attendanceRepository.find({ where: { userId: user.id } });
   }
+
+  async create(
+    username: string,
+    filename: string,
+  ): Promise<Attendance | undefined> {
+    const user = users.find((u) => u.username === username);
+    if (!user) {
+      this.logger.warn(`User with username "${username}" not found.`);
+      return undefined;
+    }
+    const attendance = this.attendanceRepository.create({
+      userId: user.id,
+      date: new Date(),
+      fileName: filename,
+    });
+    return this.attendanceRepository.save(attendance);
+  }
 }

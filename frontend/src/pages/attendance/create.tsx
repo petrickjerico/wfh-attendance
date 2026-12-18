@@ -31,19 +31,31 @@ export default function CreateAttendanceDialog({
     return null;
   }, [webcamRef]);
 
-  const handleAddAttendance = async () => {
+  const handleTakePhoto = () => {
     const screenshot = capture();
     setScreenshot(screenshot);
+  };
+
+  const handleAddAttendance = async () => {
     if (!screenshot) {
-      setLoading(false);
       return;
     }
     setLoading(true);
     try {
-      // await fetch(`/api/attendances/${user?.username}`, {
-      //   method: "POST",
-      // });
-      // onAttendanceAdded();
+      const blob = await (await fetch(screenshot)).blob();
+      const file = new File([blob], "attendance.png", { type: "image/png" });
+      await fetch(`/api/attendances`, {
+        method: "POST",
+        body: (() => {
+          const formData = new FormData();
+          formData.append("username", user?.username ?? "");
+          formData.append("file", file);
+          return formData;
+        })(),
+      });
+      onAttendanceAdded();
+      setScreenshot(null);
+      onClose();
     } finally {
       setLoading(false);
     }
@@ -75,7 +87,7 @@ export default function CreateAttendanceDialog({
             <Webcam
               audio={false}
               style={{ width: "100%", height: "100%" }}
-              screenshotFormat="image/jpeg"
+              screenshotFormat="image/png"
               ref={webcamRef}
               videoConstraints={{ facingMode: "user" }}
               mirrored={true}
@@ -97,7 +109,7 @@ export default function CreateAttendanceDialog({
           </Button>
         )}
         <Button
-          onClick={handleAddAttendance}
+          onClick={screenshot ? handleAddAttendance : handleTakePhoto}
           color="primary"
           disabled={loading}
           variant="contained"
