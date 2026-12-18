@@ -5,6 +5,9 @@ export class LoginDtoRequest {
   username: string;
 
   @IsString()
+  email: string;
+
+  @IsString()
   password: string;
 }
 

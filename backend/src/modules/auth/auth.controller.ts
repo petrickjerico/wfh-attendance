@@ -9,8 +9,8 @@ export class AuthController {
 
   @Post('login')
   login(@Body() body: LoginDtoRequest, @Res() res: Response) {
-    const { username, password } = body;
-    const user = this.authService.login(username, password);
+    const { username, email, password } = body;
+    const user = this.authService.login(username, email, password);
 
     if (!user) {
       res

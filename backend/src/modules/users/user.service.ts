@@ -10,10 +10,10 @@ export class UserService {
     return users;
   }
 
-  findOne(id: number): User | undefined {
-    const user = users.find((user) => user.id === id);
+  findByUsername(username: string): User | undefined {
+    const user = users.find((user) => user.username === username);
     this.logger.log(
-      `Finding user with id: ${id}, Found: ${user ? 'Yes' : 'No'}`,
+      `Finding user with username: ${username}, Found: ${user ? 'Yes' : 'No'}`,
     );
     return user;
   }

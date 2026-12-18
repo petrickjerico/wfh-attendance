@@ -1,35 +1,35 @@
 import styled from "@emotion/styled";
 import { Button, Stack, TextField, Typography } from "@mui/material";
 import Card from "@mui/material/Card";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { useAuth } from "../../shared/context/AuthContext";
 
 export default function LoginPage() {
   const navigate = useNavigate();
-  const [username, setUsername] = useState("");
+
+  const { login, isAuthenticated } = useAuth();
+  const [identifier, setIdentifier] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
 
+  useEffect(() => {
+    if (isAuthenticated) {
+      navigate("/dashboard");
+    }
+  }, [isAuthenticated, navigate]);
+
   const handleLogin = async () => {
-    fetch("/api/auth/login", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({ username, password }),
-    })
-      .then(async (response) => {
-        const data = await response.json();
-        if (response.ok) {
-          navigate("/dashboard", { state: { user: data } });
-        } else {
-          setError("Invalid username or password");
-        }
-      })
-      .catch((err) => {
-        setError("Invalid username or password");
-        console.error(err);
-      });
+    try {
+      console.log(
+        "Attempting login with username and password:",
+        identifier,
+        password,
+      );
+      await login(identifier, password);
+    } catch (err) {
+      setError("Invalid username/email or password");
+    }
   };
 
   return (
@@ -52,11 +52,11 @@ export default function LoginPage() {
               <TextField
                 error={!!error}
                 helperText={error}
-                label="Username"
-                value={username}
-                onChange={(e) => setUsername(e.target.value)}
-                id="username"
-                name="username"
+                label="Username or Email"
+                value={identifier}
+                onChange={(e) => setIdentifier(e.target.value)}
+                id="identifier"
+                name="identifier"
               />
               <TextField
                 error={!!error}

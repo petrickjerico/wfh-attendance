@@ -6,12 +6,14 @@ import { User } from '../users/entities/user.entity.js';
 export class AuthService {
   private readonly logger = new Logger(AuthService.name);
 
-  login(username: string, password: string): User | undefined {
+  login(username: string, email: string, password: string): User | undefined {
     const user = users.find(
-      (user) => user.username === username && user.password === password,
+      (user) =>
+        (user.username === username || user.email === email) &&
+        user.password === password,
     );
     this.logger.log(
-      `Logging in with username: ${username}, Success: ${user ? 'Yes' : 'No'}`,
+      `Logging in with username: ${username}, email: ${email}, Success: ${user ? 'Yes' : 'No'}`,
     );
     return user;
   }
