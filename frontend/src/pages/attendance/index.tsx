@@ -14,8 +14,14 @@ export default function AttendancePage() {
   const { user } = useAuth();
 
   useEffect(() => {
-    // Fetch attendances from the backend API
-    fetch(`/api/attendances/${user?.username}`, {
+    if (!user) return;
+
+    const fetchURL =
+      user.role === "hrd"
+        ? "/api/attendances"
+        : `/api/attendances/${user?.username}`;
+
+    fetch(fetchURL, {
       method: "GET",
     })
       .then((response) => response.json())

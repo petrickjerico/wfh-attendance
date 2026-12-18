@@ -16,14 +16,15 @@ export default function App() {
         <Route path="/" element={<LoginPage />} />
         <Route path="login" element={<Navigate to="/" />} />
 
-        <Route element={<ProtectedRoute />}>
-          <Route element={<Layout />}>
-            <Route path="dashboard" element={<DashboardPage />} />
-            <Route path="employee" element={<EmployeePage />} />
-            <Route path="attendance" element={<AttendancePage />} />
-            <Route path="profile" element={<ProfilePage />} />
+        <Route element={<Layout />}>
+          <Route path="dashboard" element={<DashboardPage />} />
+          <Route path="attendance" element={<AttendancePage />} />
+          <Route path="employee" element={<ProtectedRoute role="hrd" />}>
+            <Route index element={<EmployeePage />} />
           </Route>
+          <Route path="profile" element={<ProfilePage />} />
         </Route>
+
         <Route path="*" element={<Navigate to="/" />} />
       </Routes>
     </AuthProvider>

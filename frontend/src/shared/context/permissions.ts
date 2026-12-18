@@ -5,14 +5,21 @@ const Role = {
 export type Role = (typeof Role)[keyof typeof Role];
 
 const Permission = {
-  VIEW_EMPLOYEE_PAGE: "view_employee_page",
-  VIEW_HRD_PAGE: "view_hrd_page",
+  VIEW_EMPLOYEES: "view_employee_page",
+  EDIT_EMPLOYEES: "edit_employee_page",
+  ADD_ATTENDANCE: "add_attendance",
+  VIEW_OWN_ATTENDANCE: "view_attendance",
+  VIEW_ALL_ATTENDANCE: "view_all_attendance",
 } as const;
 export type Permission = (typeof Permission)[keyof typeof Permission];
 
 const ROLE_PERMISSIONS: Record<Role, Permission[]> = {
-  [Role.EMPLOYEE]: [Permission.VIEW_EMPLOYEE_PAGE],
-  [Role.HRD]: [Permission.VIEW_HRD_PAGE],
+  [Role.EMPLOYEE]: [Permission.ADD_ATTENDANCE, Permission.VIEW_OWN_ATTENDANCE],
+  [Role.HRD]: [
+    Permission.VIEW_EMPLOYEES,
+    Permission.EDIT_EMPLOYEES,
+    Permission.VIEW_ALL_ATTENDANCE,
+  ],
 } as const;
 
 export const getRole = (role: string): Role | undefined => {
