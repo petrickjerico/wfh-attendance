@@ -2,8 +2,6 @@ import { Breadcrumbs, Link, Stack } from "@mui/material";
 import { useLocation } from "react-router-dom";
 import Clock from "./Clock";
 
-const drawerWidth = 240;
-
 export default function TopBar() {
   const location = useLocation();
   const pathnames = location.pathname.split("/").filter(Boolean);

@@ -1,12 +1,9 @@
 import { alpha, Box, Divider, Stack } from "@mui/material";
-import { Outlet, useLocation } from "react-router-dom";
+import { Outlet } from "react-router-dom";
 import SideMenu from "../shared/components/SideMenu";
 import TopBar from "../shared/components/TopBar";
 
 export default function Layout() {
-  const location = useLocation();
-  const { user } = location.state || {};
-
   return (
     <Box sx={{ display: "flex" }}>
       <SideMenu />
