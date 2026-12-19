@@ -1,5 +1,4 @@
 import AccountCircleIcon from "@mui/icons-material/AccountCircle";
-import DashboardIcon from "@mui/icons-material/Dashboard";
 import GroupIcon from "@mui/icons-material/Group";
 import ListIcon from "@mui/icons-material/List";
 import {
@@ -22,12 +21,6 @@ export default function SideMenu() {
   const navigate = useNavigate();
   const { user } = useAuth();
   const menuItems = [
-    {
-      key: "dashboard",
-      icon: <DashboardIcon />,
-      text: "Dashboard",
-      roles: ["employee", "hrd"],
-    },
     {
       key: "attendance",
       icon: <ListIcon />,

@@ -16,7 +16,7 @@ export default function ProtectedRoute({ role }: { role: "employee" | "hrd" }) {
 
   if (role && role !== user?.role) {
     console.log("User does not have the required role, redirecting...");
-    return <Navigate to="/dashboard" replace />;
+    return <Navigate to="/attendance" replace />;
   }
 
   return <Outlet />;
