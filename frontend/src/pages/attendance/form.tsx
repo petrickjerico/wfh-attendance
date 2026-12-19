@@ -11,7 +11,7 @@ import { useCallback, useRef, useState } from "react";
 import Webcam from "react-webcam";
 import { useAuth } from "../../shared/context/AuthContext";
 
-export default function CreateAttendanceDialog({
+export default function AttendanceFormDialog({
   open,
   onClose,
   onAttendanceAdded,

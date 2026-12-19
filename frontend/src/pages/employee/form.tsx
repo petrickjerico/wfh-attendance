@@ -13,14 +13,16 @@ import {
   Stack,
   TextField,
 } from "@mui/material";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { User } from "../../shared/types/user";
 
-export default function CreateEmployeeDialog({
+export default function EmployeeFormDialog({
+  userToEdit,
   open,
   onClose,
   onEmployeeAdded,
 }: {
+  userToEdit?: User;
   open: boolean;
   onClose: () => void;
   onEmployeeAdded: () => void;
@@ -28,7 +30,14 @@ export default function CreateEmployeeDialog({
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(false);
   const [avatarSrc, setAvatarSrc] = useState("");
-  const [user, setUser] = useState<Partial<User>>();
+  const [user, setUser] = useState<Partial<User>>(userToEdit || {});
+
+  useEffect(() => {
+    setUser(userToEdit || {});
+    setAvatarSrc(
+      "http://localhost:3000/storage/user/" + userToEdit?.pictureFile,
+    );
+  }, [userToEdit]);
 
   const handleAvatarChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -76,10 +85,12 @@ export default function CreateEmployeeDialog({
 
   return (
     <Dialog open={open} onClose={onClose} fullWidth maxWidth="md">
-      <DialogTitle>Add Employee</DialogTitle>
+      <DialogTitle>{userToEdit ? "Edit Employee" : "Add Employee"}</DialogTitle>
       <DialogContent>
         <DialogContentText>
-          Fill in the details to add a new employee.
+          {userToEdit
+            ? "Update the details of the employee."
+            : "Fill in the details to add a new employee."}
         </DialogContentText>
         <form>
           <Stack spacing={2} sx={{ mt: 2 }}>
@@ -160,7 +171,7 @@ export default function CreateEmployeeDialog({
       <DialogActions>
         <Button
           onClick={() => {
-            setUser(undefined);
+            setUser(userToEdit || {});
             setError(false);
             onClose();
           }}
