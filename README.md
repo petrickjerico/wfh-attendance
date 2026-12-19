@@ -56,6 +56,12 @@ npm install
 npm run dev
 ```
 
+3. Login sebagai salah satu:
+
+- John Doe, employee (u: johndoe / e: john.doe@example.com, p: password123)
+- Jane Smith (u: janesmith / e: jane.smith@example.com, p: password123)
+- Alice Johnson (u: johndoe / e: alice.johnson@example.com, p: password123)
+
 Frontend tersedia di `http://localhost:5173`. Konfigurasi Vite mem-proxy request `/api` ke backend di `http://localhost:3000`.
 
 ## Design aplikasi
