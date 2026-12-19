@@ -127,11 +127,8 @@ File upload dibatasi pada MIME type JPEG atau PNG. Nama file disimpan sebagai UU
 
 ### Pages untuk employee dan HRD
 
-**Semua**
-
 - Login dengan username atau email dan password
 - Sidebar dan halaman dashboard
-
 - Halaman attendance:
   - employee melihat attendance miliknya
   - HRD melihat seluruh attendance
